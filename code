@@ -1,0 +1,38 @@
+const routes = [
+  {
+    from: "Seoul",
+    to: "Daejeon",
+    fare: 12500,
+    duration: "1h 50m"
+  },
+  {
+    from: "Seoul",
+    to: "Busan",
+    fare: 28000,
+    duration: "4h 10m"
+  },
+  {
+    from: "Daejeon",
+    to: "Daegu",
+    fare: 16000,
+    duration: "1h 45m"
+  }
+];
+
+function searchRoute() {
+  const from = document.getElementById("from").value;
+  const to = document.getElementById("to").value;
+
+  const result = routes.find(
+    r => r.from === from && r.to === to
+  );
+
+  if (result) {
+    document.getElementById("result").innerHTML =
+      `Fare: ₩${result.fare}<br>
+       Duration: ${result.duration}`;
+  } else {
+    document.getElementById("result").innerHTML =
+      "Route not found.";
+  }
+}
